@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OG Clothingz – Original Gear for Real Men</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --white: #ffffff;
+    --off-white: #f8f6f2;
+    --cream: #f2ede4;
+    --red: #d93b2b;
+    --red-dark: #b02518;
+    --red-light: #f05a4a;
+    --black: #111111;
+    --gray: #555555;
+    --light-gray: #e8e4de;
+    --shadow: 0 8px 40px rgba(0,0,0,0.10);
+    --shadow-hover: 0 20px 60px rgba(217,59,43,0.18);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--light-gray);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6vw;
+    height: 70px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .nav-logo img {
+    width: 48px; height: 48px; border-radius: 50%;
+    object-fit: cover; border: 2px solid var(--red);
+  }
+  .nav-logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem; letter-spacing: 2px; color: var(--black);
+    line-height: 1;
+  }
+  .nav-logo-text span { color: var(--red); }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: 1rem; letter-spacing: 1px;
+    color: var(--black); text-decoration: none; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--red); }
+  .nav-contact-btn {
+    background: var(--red); color: var(--white);
+    padding: 8px 22px; border-radius: 50px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.95rem; letter-spacing: 1px;
+    text-decoration: none; text-transform: uppercase;
+    transition: background .2s, transform .2s;
+  }
+  .nav-contact-btn:hover { background: var(--red-dark); transform: scale(1.04); }
+  .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .hamburger span { width: 26px; height: 2.5px; background: var(--black); border-radius: 2px; transition: .3s; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--off-white);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 100px 6vw 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: min(22vw, 280px);
+    color: rgba(217,59,43,0.05);
+    pointer-events: none; user-select: none; white-space: nowrap;
+    letter-spacing: 10px;
+  }
+  .hero-logo {
+    width: 160px; height: 160px; border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--red);
+    box-shadow: 0 0 0 10px rgba(217,59,43,0.12), var(--shadow);
+    animation: float 4s ease-in-out infinite;
+    margin-bottom: 2rem;
+    position: relative; z-index: 1;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--red); color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.85rem; letter-spacing: 3px;
+    text-transform: uppercase; padding: 5px 18px; border-radius: 50px;
+    margin-bottom: 1rem; position: relative; z-index: 1;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: min(10vw, 90px);
+    line-height: 0.95;
+    letter-spacing: 4px;
+    position: relative; z-index: 1;
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 .red { color: var(--red); }
+  .hero-slogan {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.25rem; font-weight: 600; letter-spacing: 3px;
+    color: var(--gray); text-transform: uppercase;
+    position: relative; z-index: 1; margin-bottom: 0.4rem;
+  }
+  .hero-tagline {
+    font-size: 1rem; color: var(--gray); font-weight: 300;
+    position: relative; z-index: 1; margin-bottom: 2.5rem;
+    font-style: italic;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    position: relative; z-index: 1;
+  }
+  .btn-primary {
+    background: var(--red); color: var(--white);
+    padding: 14px 38px; border-radius: 50px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1.1rem; letter-spacing: 2px;
+    text-decoration: none; text-transform: uppercase;
+    transition: all .25s;
+    box-shadow: 0 4px 20px rgba(217,59,43,0.3);
+  }
+  .btn-primary:hover {
+    background: var(--red-dark); transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(217,59,43,0.4);
+  }
+  .btn-outline {
+    background: transparent; color: var(--black);
+    padding: 14px 38px; border-radius: 50px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1.1rem; letter-spacing: 2px;
+    text-decoration: none; text-transform: uppercase;
+    border: 2px solid var(--black);
+    transition: all .25s;
+  }
+  .btn-outline:hover { background: var(--black); color: var(--white); transform: translateY(-3px); }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    position: relative; z-index: 1;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem; color: var(--red); line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gray);
+  }
+
+  /* ─── MARQUEE ─── */
+  .marquee-wrap {
+    background: var(--red); overflow: hidden; padding: 12px 0;
+  }
+  .marquee-track {
+    display: flex; gap: 3rem;
+    animation: marquee 18s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-track span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem; letter-spacing: 3px; color: var(--white);
+    opacity: 0.9; flex-shrink: 0;
+  }
+  .marquee-dot { color: rgba(255,255,255,0.4); }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section { padding: 90px 6vw; }
+  .section-header { text-align: center; margin-bottom: 60px; }
+  .section-header .eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.85rem; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--red); margin-bottom: 0.5rem;
+  }
+  .section-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: min(7vw, 60px); letter-spacing: 3px; line-height: 1;
+  }
+  .section-header p {
+    color: var(--gray); font-size: 1rem; margin-top: 0.8rem;
+  }
+
+  /* ─── PRODUCT GRID ─── */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+  .product-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform .3s, box-shadow .3s;
+    position: relative;
+  }
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+  }
+  .product-img-wrap {
+    position: relative; overflow: hidden; background: var(--cream);
+    aspect-ratio: 3/4;
+  }
+  .product-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .5s ease;
+  }
+  .product-card:hover .product-img-wrap img { transform: scale(1.07); }
+  .product-badge {
+    position: absolute; top: 14px; left: 14px;
+    background: var(--red); color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.78rem; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 50px;
+  }
+  .product-badge.new { background: #2196F3; }
+  .product-badge.sale { background: var(--red); }
+  .product-info {
+    padding: 1.4rem 1.4rem 1.6rem;
+  }
+  .product-cat {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gray); margin-bottom: 0.3rem;
+  }
+  .product-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.25rem; font-weight: 700; letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+  }
+  .product-desc {
+    font-size: 0.88rem; color: var(--gray); line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem;
+  }
+  .product-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem; color: var(--red); letter-spacing: 1px;
+  }
+  .product-price .old-price {
+    font-size: 1rem; color: var(--gray); text-decoration: line-through; margin-left: 6px;
+    font-family: 'Barlow', sans-serif; font-weight: 300;
+  }
+  .btn-shop {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--red); color: var(--white);
+    padding: 10px 20px; border-radius: 50px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.95rem; letter-spacing: 1px;
+    text-decoration: none; text-transform: uppercase;
+    transition: all .2s;
+    border: none; cursor: pointer;
+  }
+  .btn-shop:hover { background: var(--red-dark); transform: scale(1.05); }
+  .btn-shop svg { width: 18px; height: 18px; fill: currentColor; }
+
+  /* ─── WHY US ─── */
+  .why-section { background: var(--off-white); }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 2rem;
+  }
+  .why-card {
+    background: var(--white); border-radius: 16px;
+    padding: 2rem 1.5rem; text-align: center;
+    box-shadow: var(--shadow); transition: transform .3s;
+  }
+  .why-card:hover { transform: translateY(-5px); }
+  .why-icon {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: rgba(217,59,43,0.1); display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+  }
+  .why-icon svg { width: 28px; height: 28px; stroke: var(--red); fill: none; stroke-width: 2; }
+  .why-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1.05rem; letter-spacing: 0.5px; margin-bottom: 0.4rem;
+  }
+  .why-text { font-size: 0.88rem; color: var(--gray); line-height: 1.5; }
+
+  /* ─── CONTACT ─── */
+  .contact-section { background: var(--black); color: var(--white); }
+  .contact-section .section-header h2 { color: var(--white); }
+  .contact-section .section-header .eyebrow { color: var(--red-light); }
+  .contact-section .section-header p { color: rgba(255,255,255,0.6); }
+  .contact-grid {
+    display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center;
+  }
+  .contact-card {
+    display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 2.5rem 2rem;
+    min-width: 200px; flex: 1; max-width: 260px;
+    text-decoration: none; color: var(--white);
+    transition: all .3s;
+  }
+  .contact-card:hover {
+    background: var(--red); border-color: var(--red);
+    transform: translateY(-6px);
+  }
+  .contact-card-icon {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .contact-card-icon svg { width: 26px; height: 26px; }
+  .contact-card-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1rem; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .contact-card-value {
+    font-size: 0.88rem; color: rgba(255,255,255,0.7); text-align: center;
+  }
+  .contact-card:hover .contact-card-value { color: rgba(255,255,255,0.9); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0a0a0a; color: rgba(255,255,255,0.5);
+    text-align: center; padding: 2rem 6vw;
+    font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  footer span { color: var(--red); }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.5); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+  background: var(--white);
+  border-radius: 24px;
+  max-width: 540px;
+  width: 100%;
+  max-height: 90vh;   /* ✅ ADD THIS */
+  overflow-y: auto;   /* ✅ ADD THIS */
+  overflow-x: hidden;
+  animation: popIn .3s ease;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.3);
+}
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .modal-body {
+  padding: 1.5rem;
+}
+  .modal-cat {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gray); margin-bottom: 0.3rem;
+  }
+  .modal-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; letter-spacing: 2px; margin-bottom: 0.8rem;
+  }
+  .modal-desc { font-size: 0.95rem; color: var(--gray); line-height: 1.7; margin-bottom: 1.4rem; }
+  .modal-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; color: var(--red); margin-bottom: 1.4rem;
+  }
+  .modal-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    background: rgba(0,0,0,0.15); border: none; border-radius: 50%;
+    width: 36px; height: 36px; cursor: pointer; font-size: 1.1rem;
+    color: var(--white); display: flex; align-items: center; justify-content: center;
+    transition: background .2s;
+  }
+  .modal-close:hover { background: var(--red); }
+  .modal-top { position: relative; }
+  .btn-wa {
+    background: #25D366; color: var(--white);
+    padding: 12px 24px; border-radius: 50px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1rem; letter-spacing: 1px;
+    text-decoration: none; text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px;
+    transition: all .2s; flex: 1; justify-content: center;
+  }
+  .btn-wa:hover { background: #1da851; transform: scale(1.03); }
+  .btn-ig {
+    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: var(--white);
+    padding: 12px 24px; border-radius: 50px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1rem; letter-spacing: 1px;
+    text-decoration: none; text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px;
+    transition: all .2s; flex: 1; justify-content: center;
+  }
+  .btn-ig:hover { opacity: 0.9; transform: scale(1.03); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .nav-links, .nav-contact-btn { display: none; }
+    .hamburger { display: flex; }
+    .hero h1 { font-size: min(14vw, 70px); }
+    .hero-stats { gap: 1.5rem; }
+  }
+  @media (max-width: 480px) {
+    .hero-stats { flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
+  }
+
+  /* Sizes selector in modal */
+  .size-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.9rem; letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 0.5rem; display: block;
+  }
+  .sizes { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+  .size-btn {
+    border: 2px solid var(--light-gray); background: var(--white);
+    border-radius: 8px; padding: 6px 14px;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.9rem;
+    cursor: pointer; transition: all .2s;
+  }
+  .size-btn:hover, .size-btn.active { border-color: var(--red); color: var(--red); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="WhatsApp_Image_2026-03-22_at_12_20_08_AM.jpeg" alt="OG Clothingz Logo" onerror="this.style.display='none'"/>
+    <div class="nav-logo-text">OG <span>Clothingz</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-contact-btn" href="https://wa.me/918270827103" target="_blank">WhatsApp Us</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-text">OG</div>
+  <img class="hero-logo"
+    src="WhatsApp_Image_2026-03-22_at_12_20_08_AM.jpeg"
+    alt="OG Clothingz"
+    onerror="this.style.background='#d93b2b';this.style.display='flex'"/>
+  <div class="hero-badge">New Collection 2026</div>
+  <h1>OG<br/><span class="red">Clothingz</span></h1>
+  <div class="hero-slogan">Original Gear for Real Men</div>
+  <div class="hero-tagline">"Wear the Original. Be the Original."</div>
+  <div class="hero-cta">
+    <a class="btn-primary" href="#shop">Shop Now</a>
+    <a class="btn-outline" href="https://wa.me/918270827103" target="_blank">WhatsApp Us</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Products</div></div>
+    <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Happy Customers</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Original</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Original Gear</span><span class="marquee-dot">✦</span>
+    <span>OG Clothingz</span><span class="marquee-dot">✦</span>
+    <span>For Real Men</span><span class="marquee-dot">✦</span>
+    <span>Premium Quality</span><span class="marquee-dot">✦</span>
+    <span>T-Shirts</span><span class="marquee-dot">✦</span>
+    <span>Hoodies</span><span class="marquee-dot">✦</span>
+    <span>Original Gear</span><span class="marquee-dot">✦</span>
+    <span>OG Clothingz</span><span class="marquee-dot">✦</span>
+    <span>For Real Men</span><span class="marquee-dot">✦</span>
+    <span>Premium Quality</span><span class="marquee-dot">✦</span>
+    <span>T-Shirts</span><span class="marquee-dot">✦</span>
+    <span>Hoodies</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- SHOP SECTION -->
+<section class="section" id="shop">
+  <div class="section-header">
+    <div class="eyebrow">Our Collection</div>
+    <h2>Shop The Originals</h2>
+    <p>Crafted for real men. Designed to turn heads.</p>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div style="display:flex;justify-content:center;gap:0.8rem;flex-wrap:wrap;margin-bottom:2.5rem;">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('tshirt', this)">T-Shirts</button>
+    <button class="filter-btn" onclick="filterProducts('hoodie', this)">Hoodies</button>
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- WHY OG -->
+<section class="section why-section" id="about">
+  <div class="section-header">
+    <div class="eyebrow">Why OG?</div>
+    <h2>Original. Always.</h2>
+    <p>We don't do copies. We set the standard.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 17l-6.5 3 2-7L2 9h7z"/></svg>
+      </div>
+      <div class="why-title">Premium Quality</div>
+      <div class="why-text">Every stitch, every fabric handpicked for comfort and durability that lasts.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+      </div>
+      <div class="why-title">Original Designs</div>
+      <div class="why-text">Exclusive OG graphics and cuts you won't find anywhere else on the street.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92V19a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.15 1.22 2 2 0 012.13 0h2.08a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L5.56 7.5a16 16 0 006.94 6.94l.86-.86a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+      </div>
+      <div class="why-title">Easy WhatsApp Order</div>
+      <div class="why-text">One tap to order directly on WhatsApp. Fast, simple, no hassle checkout.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+      <div class="why-title">Fast Delivery</div>
+      <div class="why-text">Quick dispatch and reliable delivery right to your doorstep across India.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+  <div class="section-header">
+    <div class="eyebrow">Get In Touch</div>
+    <h2>Reach Out To Us</h2>
+    <p>Order, ask, or just say what's up. We're always here.</p>
+  </div>
+  <div class="contact-grid">
+    <a class="contact-card" href="https://wa.me/918270827103" target="_blank">
+      <div class="contact-card-icon">
+        <svg viewBox="0 0 24 24" fill="#25D366" width="26" height="26">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12.004 2C6.477 2 2 6.477 2 12.003c0 1.764.46 3.469 1.33 4.97L2 22l5.187-1.303A9.968 9.968 0 0012.004 22C17.53 22 22 17.524 22 12 22 6.477 17.53 2 12.004 2zm0 18.134a8.13 8.13 0 01-4.164-1.146l-.298-.178-3.08.774.822-2.996-.194-.308A8.11 8.11 0 013.87 12c0-4.48 3.647-8.13 8.133-8.13 4.484 0 8.132 3.65 8.132 8.13 0 4.484-3.648 8.134-8.132 8.134z"/>
+        </svg>
+      </div>
+      <div class="contact-card-label">WhatsApp</div>
+      <div class="contact-card-value">+91 82708 27103</div>
+    </a>
+    <a class="contact-card" href="https://instagram.com/ogclothingz" target="_blank">
+      <div class="contact-card-icon">
+        <svg viewBox="0 0 24 24" fill="url(#iggrad)" width="26" height="26">
+          <defs>
+            <linearGradient id="iggrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f09433"/>
+              <stop offset="50%" stop-color="#e6683c"/>
+              <stop offset="100%" stop-color="#bc1888"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+        </svg>
+      </div>
+      <div class="contact-card-label">Instagram</div>
+      <div class="contact-card-value">@ogclothingz</div>
+    </a>
+    <a class="contact-card" href="mailto:ogclothing300@gmail.com">
+      <div class="contact-card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#d93b2b" stroke-width="2" width="26" height="26">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+      </div>
+      <div class="contact-card-label">Email</div>
+      <div class="contact-card-value">ogclothing300@gmail.com</div>
+    </a>
+  </div>
+</section>
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>OG Clothingz</span> · Original Gear for Real Men · Made with ❤️ in India</p>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal">
+    <div class="modal-top">
+      <img class="modal-img" id="modalImg" src="" alt=""/>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-cat" id="modalCat"></div>
+      <div class="modal-name" id="modalName"></div>
+      <div class="modal-desc" id="modalDesc"></div>
+      <span class="size-label">Select Size</span>
+      <div class="sizes" id="modalSizes"></div>
+      <div class="modal-price" id="modalPrice"></div>
+      <div class="modal-actions">
+        <a class="btn-wa" id="modalWa" href="#" target="_blank">
+          <svg viewBox="0 0 24 24" fill="white" width="18" height="18">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.004 2C6.477 2 2 6.477 2 12.003c0 1.764.46 3.469 1.33 4.97L2 22l5.187-1.303A9.968 9.968 0 0012.004 22C17.53 22 22 17.524 22 12 22 6.477 17.53 2 12.004 2zm0 18.134a8.13 8.13 0 01-4.164-1.146l-.298-.178-3.08.774.822-2.996-.194-.308A8.11 8.11 0 013.87 12c0-4.48 3.647-8.13 8.133-8.13 4.484 0 8.132 3.65 8.132 8.13 0 4.484-3.648 8.134-8.132 8.134z"/>
+          </svg>
+          Order on WhatsApp
+        </a>
+        <a class="btn-ig" id="modalIg" href="https://instagram.com/ogclothingz" target="_blank">
+          <svg viewBox="0 0 24 24" fill="white" width="18" height="18">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+          </svg>
+          View on Instagram
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .filter-btn {
+    background: var(--white); color: var(--black);
+    border: 2px solid var(--light-gray); padding: 9px 24px; border-radius: 50px;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.95rem;
+    letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all .2s;
+  }
+  .filter-btn:hover { border-color: var(--red); color: var(--red); }
+  .filter-btn.active { background: var(--red); color: var(--white); border-color: var(--red); }
+  .product-card.hidden { display: none; }
+</style>
+
+<script>
+  const WA = '918270827103';
+  const IG = 'ogclothingz';
+
+  const products = [
+    {
+      id: 1,
+      name: 'OG Classic Tee',
+      category: 'tshirt',
+      cat: 'T-Shirt',
+      price: '₹699',
+      badge: 'Bestseller',
+      badgeType: 'sale',
+      desc: 'The OG classic. Premium 100% cotton, pre-shrunk, with our iconic OG graphic on the chest. Comfortable fit for all-day wear.',
+      fullDesc: 'Our signature OG Classic Tee is crafted from 180gsm premium cotton that stays soft wash after wash. The iconic OG chest print uses water-based inks for a vintage, worn-in feel. Available in S–XXL.',
+      sizes: ['S','M','L','XL','XXL'],
+      img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80',
+    },
+    {
+      id: 2,
+      name: 'OG Oversized Hoodie',
+      category: 'hoodie',
+      cat: 'Hoodie',
+      price: '₹1,299',
+      oldPrice: '₹1,599',
+      badge: 'Hot Deal',
+      badgeType: 'sale',
+      desc: 'Streetwear meets comfort. Heavy-weight fleece hoodie with kangaroo pocket, adjustable drawstring, and OG embroidered logo.',
+      fullDesc: 'Cut from 320gsm French terry fleece, the OG Oversized Hoodie is built for the cold and the streets. Ribbed cuffs and hem keep the shape. Drop-shoulder silhouette gives that premium oversized look.',
+      sizes: ['S','M','L','XL','XXL'],
+      img: 'https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=600&q=80',
+    },
+    {
+      id: 3,
+      name: 'OG Streetwear Tee',
+      category: 'tshirt',
+      cat: 'T-Shirt',
+      price: '₹799',
+      badge: 'New',
+      badgeType: 'new',
+      desc: 'Bold graphic back-print tee with the OG Clothingz full art. Relaxed fit, drop shoulder design that screams confidence.',
+      fullDesc: 'The OG Streetwear Tee features a full-back oversized graphic print with a relaxed drop-shoulder cut. Made from 200gsm combed cotton for a premium drape. A statement piece you wear, not just own.',
+      sizes: ['S','M','L','XL'],
+      img: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=80',
+    },
+    {
+      id: 4,
+      name: 'OG Zip Hoodie',
+      category: 'hoodie',
+      cat: 'Hoodie',
+      price: '₹1,499',
+      badge: 'New',
+      badgeType: 'new',
+      desc: 'Full-zip fleece hoodie with OG patch on chest. Versatile enough for gym, street, or chill days. Multiple color options.',
+      fullDesc: 'The OG Zip Hoodie combines functionality with street style. YKK zip, ribbed cuffs, and a subtle OG woven patch on the chest make this a go-to layer for any season.',
+      sizes: ['S','M','L','XL','XXL'],
+      img: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=600&q=80',
+    },
+    {
+      id: 5,
+      name: 'OG Logo Tee',
+      category: 'tshirt',
+      cat: 'T-Shirt',
+      price: '₹649',
+      badge: null,
+      desc: 'Clean and minimal. The OG logo printed in bold on a crisp white tee. Less is more — this is everyday wear done right.',
+      fullDesc: 'Sometimes the logo says it all. The OG Logo Tee is a wardrobe essential — 170gsm cotton, slim fit, with our signature OG print on the left chest. Clean. Simple. Original.',
+      sizes: ['S','M','L','XL','XXL'],
+      img: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=600&q=80',
+    },
+    {
+      id: 6,
+      name: 'OG Pullover Hoodie',
+      category: 'hoodie',
+      cat: 'Hoodie',
+      price: '₹1,199',
+      badge: 'Popular',
+      badgeType: 'sale',
+      desc: 'Classic pullover with OG puff print logo. Heavyweight fleece, roomy kangaroo pocket, and the signature OG drip.',
+      fullDesc: 'The OG Pullover Hoodie is a community favourite. 300gsm brushed fleece interior keeps you warm while the bold puff-print OG logo keeps you fresh. Unisex sizing available.',
+      sizes: ['S','M','L','XL','XXL'],
+      img: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=80',
+    },
+  ];
+
+  let currentProduct = null;
+  let selectedSize = '';
+
+  function buildProductCard(p) {
+    return `
+    <div class="product-card" data-cat="${p.category}">
+      <div class="product-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+        ${p.badge ? `<div class="product-badge ${p.badgeType||''}">${p.badge}</div>` : ''}
+      </div>
+      <div class="product-info">
+        <div class="product-cat">${p.cat}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="product-price">
+            ${p.price}
+            ${p.oldPrice ? `<span class="old-price">${p.oldPrice}</span>` : ''}
+          </div>
+          <button class="btn-shop" onclick="openModal(${p.id})">
+            <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Shop
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function renderProducts() {
+    document.getElementById('productGrid').innerHTML = products.map(buildProductCard).join('');
+  }
+
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+
+  function openModal(id) {
+    currentProduct = products.find(p => p.id === id);
+    selectedSize = '';
+    document.getElementById('modalImg').src = currentProduct.img;
+    document.getElementById('modalImg').alt = currentProduct.name;
+    document.getElementById('modalCat').textContent = currentProduct.cat;
+    document.getElementById('modalName').textContent = currentProduct.name;
+    document.getElementById('modalDesc').textContent = currentProduct.fullDesc;
+    document.getElementById('modalPrice').textContent = currentProduct.price;
+
+    const sizesEl = document.getElementById('modalSizes');
+    sizesEl.innerHTML = currentProduct.sizes.map(s =>
+      `<button class="size-btn" onclick="selectSize('${s}', this)">${s}</button>`
+    ).join('');
+
+    updateWALink();
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('modalWa').style.opacity = "0.5";
+    document.getElementById('modalWa').style.pointerEvents = "none";
+  }
+
+  function selectSize(size, btn) {
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedSize = size;
+
+  document.getElementById('modalWa').style.opacity = "1";
+  document.getElementById('modalWa').style.pointerEvents = "auto";
+
+  updateWALink();
+}
+
+ function updateWALink() {
+  if (!currentProduct) return;
+
+  let message = `Hi OG Clothingz! 👋
+
+I want to order:
+${currentProduct.name}
+Price: ${currentProduct.price}`;
+
+  if (selectedSize) {
+    message += `\nSize: ${selectedSize}`;
+  } else {
+    message += `\n(Size not selected)`;
+  }
+
+  message += `
+
+Please confirm availability. 🙏`;
+
+  const encodedMsg = encodeURIComponent(message);
+
+  const waLink = `https://wa.me/${WA}?text=${encodedMsg}`;
+
+  document.getElementById('modalWa').href = waLink;
+}
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+    currentProduct = null;
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  function toggleMenu() {
+    alert('Menu: Home | Shop | About | Contact\n\nOr scroll down to explore!');
+  }
+
+  renderProducts();
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .why-card, .contact-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
